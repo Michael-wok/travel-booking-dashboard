@@ -265,6 +265,7 @@ async function toggleStatus(id) {
         <option value="Confirmed">Confirmed</option>
         <option value="Pending">Pending</option>
       </select>
+      <div class="table-wrapper">
 
       <table>
         <thead>
@@ -283,7 +284,14 @@ async function toggleStatus(id) {
             <td>{{ booking.id }}</td>
             <td>{{ booking.customer }}</td>
             <td>{{ booking.destination }}</td>
-            <td>{{ booking.status }}</td>
+            <td>
+              <span
+                class="status-badge"
+                :class="booking.status.toLowerCase()"
+              >
+                {{ booking.status }}
+              </span>
+            </td>
             <td>
               
 
@@ -306,6 +314,7 @@ async function toggleStatus(id) {
           </tr>
         </tbody>
       </table>
+      </div>
     </section>
   </main>
 </template>
@@ -323,7 +332,9 @@ body {
 }
 
 .page {
+  width: 100%;
   max-width: 1000px;
+  min-width: 0;
   margin: 40px auto;
   padding: 24px;
 }
@@ -359,7 +370,8 @@ h2 {
   font-size: 28px;
 }
 
-input {
+input,
+select {
   width: 100%;
   padding: 12px;
   margin: 8px 0;
@@ -389,14 +401,53 @@ td {
   border-bottom: 1px solid #e5e7eb;
 }
 
+.table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.status-badge.confirmed {
+  background-color: #dcfce7;
+  color: #166534;
+}
+
+.status-badge.pending {
+  background-color: #fef3c7;
+  color: #92400e;
+}
+
 @media (max-width: 600px) {
   .page {
     margin: 10px auto;
     padding: 12px;
   }
 
+  h1 {
+    font-size: 28px;
+    line-height: 1.2;
+    letter-spacing: -0.5px;
+  }
+
+  .summary,
+  .booking-form,
   .booking-list {
-    overflow-x: auto;
+    padding: 16px;
+    min-width: 0;
+  }
+
+  .summary {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 12px;
   }
 
   table {
