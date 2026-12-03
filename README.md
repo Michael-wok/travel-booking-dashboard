@@ -13,6 +13,27 @@ This project demonstrates frontend development, backend API integration, databas
 - **Manage booking status** — Change bookings between Pending and Confirmed.
 - **Delete bookings** — Remove bookings from the database.
 - **Persistent storage** — Save changes to MySQL so they remain after refreshing the page.
+- **Filter bookings** — Display all, Pending or Confirmed bookings.
+- **Booking statistics** — Display total and confirmed booking counts.
+- **Responsive interface** — Adapt the layout and form controls to smaller screens.
+- **Scrollable booking table** — Keep horizontal scrolling within the table on mobile.
+- **Color-coded status badges** — Visually distinguish Pending and Confirmed bookings.
+
+## Screenshots
+
+### Desktop view
+
+![Desktop dashboard](screenshots/desktop.png)
+
+### Mobile view
+
+<img src="screenshots/mobile.png" alt="Dashboard in Chrome iPhone 16 viewport emulation" width="320">
+
+## Responsive Design Improvements
+
+The original dashboard experienced horizontal overflow on narrow screens, clipping headings, booking statistics and form controls. To address this, I introduced flexible container sizing, CSS media queries, a responsive summary grid and a dedicated horizontally scrollable table wrapper. I also unified input and dropdown styling and used Vue dynamic class binding to display color-coded booking statuses.
+
+The changes preserve the existing booking management functionality. The mobile screenshot shows the application in Chrome device emulation.
 
 ## Tech Stack
 
@@ -20,6 +41,7 @@ This project demonstrates frontend development, backend API integration, databas
 |---|---|
 | Vue 3 | Frontend user interface |
 | JavaScript | Frontend logic and API requests |
+| HTML and CSS | Responsive layouts and interface styling |
 | PHP | Backend API |
 | MySQL | Relational database |
 | PDO | PHP database connectivity |
@@ -42,6 +64,9 @@ travel-booking-dashboard/
 │   ├── main.js
 │   └── style.css
 ├── public/
+├── screenshots/
+│   ├── desktop.png
+│   └── mobile.png
 ├── index.html
 ├── package.json
 ├── package-lock.json
@@ -159,14 +184,15 @@ This project was developed to practise:
 - Implementing CRUD operations with MySQL.
 - Using PDO prepared statements for database queries.
 - Organising a project with Git and GitHub.
+- Diagnosing responsive layout issues with browser DevTools.
+- Using CSS Grid, media queries and dynamic Vue class binding.
 
 ## Future Improvements
 
-- Improve responsive design and dashboard styling.
 - Add stronger form validation and user feedback.
-- Add booking filters and pagination.
+- Add booking table pagination.
 - Add automated tests.
 - Deploy the application for public demonstration.
 
 ## Author
-Michael developed as a full-stack web development portfolio project.
+Developed by Michael as a full-stack web development portfolio project.
